@@ -1,0 +1,66 @@
+import React, { useState } from "react";
+
+// Single-file React landing page for a fitness coaching business.
+// TailwindCSS classes are used for styling.
+// Replace CALENDLY_URL with your real link.
+
+const CALENDLY_URL = "https://calendly.com/your-calendly/30min";
+
+function CheckIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden className={props.className}>
+      <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Stat({ value, label }) {
+  return (
+    <div className="text-center">
+      <div className="text-3xl font-extrabold tracking-tight">{value}</div>
+      <div className="text-sm opacity-80">{label}</div>
+    </div>
+  );
+}
+
+function Testimonial({ quote, name, subtitle }) {
+  return (
+    <div className="rounded-2xl p-6 bg-darkGray border border-white/10 backdrop-blur">
+      <div className="flex items-start gap-3">
+        <CheckIcon className="w-5 h-5 text-red-500" />
+      </div>
+      <p className="mt-4 text-base leading-relaxed">“{quote}”</p>
+      <div className="mt-4 text-sm opacity-80">— {name}{subtitle ? `, ${subtitle}` : ""}</div>
+    </div>
+  );
+}
+
+function LeadForm() {
+  const [status, setStatus] = useState(null);
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const data = Object.fromEntries(form.entries());
+    console.log("Lead form submitted:", data);
+    setStatus("Thanks! I’ll reach out within 24 hours.");
+    e.currentTarget.reset();
+  };
+  return (
+    <form onSubmit={onSubmit} className="grid gap-3">
+      <input name="name" required placeholder="Full name" className="rounded-xl px-4 py-3 bg-darkGray border border-white/10 focus:outline-none focus:ring-2 focus:ring-red-500" />
+      <input type="email" name="email" required placeholder="Email" className="rounded-xl px-4 py-3 bg-darkGray border border-white/10 focus:outline-none focus:ring-2 focus:ring-red-500" />
+      <input name="goal" placeholder="Primary goal (e.g., gain muscle, lose fat)" className="rounded-xl px-4 py-3 bg-darkGray border border-white/10 focus:outline-none focus:ring-2 focus:ring-red-500" />
+      <button className="rounded-xl px-4 py-3 font-semibold bg-red-500 text-black hover:bg-red-400">Get My Free Game Plan</button>
+      {status && <p className="text-sm text-red-400">{status}</p>}
+    </form>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-darkGray text-white">
+      {/* Full landing page content goes here (Hero, Offer, Pricing, Testimonials, Contact, Footer) */}
+      {/* The previous code content can be restored here as needed */}
+    </main>
+  );
+}
